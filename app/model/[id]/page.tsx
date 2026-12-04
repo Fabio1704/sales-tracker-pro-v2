@@ -179,12 +179,12 @@ export default function ModelPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#111827] flex">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#111827] flex flex-col md:flex-row overflow-x-hidden">
       <AppSidebar />
 
       <div className="flex-1 min-w-0 min-h-screen flex flex-col">
         {/* Top bar */}
-        <header className="sticky top-0 z-30 bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-white/5 flex items-center gap-4 px-6 py-3">
+        <header className="sticky top-0 z-30 bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-white/5 flex items-center gap-3 px-4 sm:px-6 py-3">
           <div className="flex items-center gap-3">
             <Avatar className="h-8 w-8 ring-2 ring-slate-200 dark:ring-white/10">
               <AvatarImage
@@ -222,11 +222,11 @@ export default function ModelPage() {
           </div>
         </header>
 
-        <div className="flex-1 p-6 space-y-6">
+        <div className="flex-1 p-4 sm:p-6 space-y-6">
           {/* Page Title + Add Sale CTA */}
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+              <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
                 {model.first_name} {model.last_name}
               </h1>
               <p className="text-sm text-slate-500 dark:text-gray-500 mt-0.5">
@@ -235,7 +235,7 @@ export default function ModelPage() {
             </div>
             <Button
               onClick={() => setShowAddForm(!showAddForm)}
-              className="h-9 text-sm bg-green-500 hover:bg-green-600 text-white gap-2 shadow-lg shadow-green-500/20"
+              className="h-9 text-sm bg-green-500 hover:bg-green-600 text-white gap-2 shadow-lg shadow-green-500/20 w-full sm:w-auto"
             >
               <Plus className="h-4 w-4" />
               Ajouter une vente

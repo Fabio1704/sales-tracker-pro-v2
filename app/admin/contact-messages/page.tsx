@@ -158,12 +158,12 @@ export default function ContactMessagesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#111827] flex">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#111827] flex flex-col md:flex-row overflow-x-hidden">
       <AppSidebar unreadMessages={unreadCount} />
 
       <div className="flex-1 min-w-0 min-h-screen flex flex-col">
         {/* Top bar */}
-        <header className="sticky top-0 z-30 bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-white/5 flex items-center gap-4 px-6 py-3">
+        <header className="sticky top-0 z-30 bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-white/5 flex items-center gap-3 px-4 sm:px-6 py-3">
           <div className="flex-1 relative max-w-sm">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-gray-500" />
             <Input
@@ -187,7 +187,7 @@ export default function ContactMessagesPage() {
           </div>
         </header>
 
-        <div className="flex-1 p-6 space-y-6">
+        <div className="flex-1 p-4 sm:p-6 space-y-6">
           {/* Page Title */}
           <div className="flex items-center justify-between">
             <div>

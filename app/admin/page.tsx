@@ -289,12 +289,12 @@ export default function AdminPage() {
   if (!currentUser?.is_staff && currentUser?.username !== "fabio") return null
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#111827] flex">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#111827] flex flex-col md:flex-row overflow-x-hidden">
       <AppSidebar unreadMessages={unreadMessages} />
 
       <div className="flex-1 min-w-0 min-h-screen flex flex-col">
         {/* Top bar */}
-        <header className="sticky top-0 z-30 bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-white/5 flex items-center gap-4 px-6 py-3">
+        <header className="sticky top-0 z-30 bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-white/5 flex items-center gap-3 px-4 sm:px-6 py-3">
           <div className="flex items-center gap-2">
             <div className={`w-2 h-2 rounded-full ${wsConnected ? "bg-green-500 animate-pulse" : "bg-yellow-500"}`} />
             <span className="text-xs text-slate-500 dark:text-gray-500">{wsConnected ? "Sync actif" : "Polling"}</span>
@@ -328,16 +328,16 @@ export default function AdminPage() {
           </div>
         </header>
 
-        <div className="flex-1 p-6 space-y-6">
+        <div className="flex-1 p-4 sm:p-6 space-y-6">
           {/* Title */}
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Administration</h1>
+              <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Administration</h1>
               <p className="text-sm text-slate-500 dark:text-gray-500 mt-0.5">Gérez la plateforme Sales Tracker Pro</p>
             </div>
             <Button
               onClick={() => setShowCreateUser(true)}
-              className="h-9 text-sm bg-purple-500 hover:bg-purple-600 text-white gap-2 shadow-lg shadow-purple-500/20"
+              className="h-9 text-sm bg-purple-500 hover:bg-purple-600 text-white gap-2 shadow-lg shadow-purple-500/20 w-full sm:w-auto"
             >
               <UserPlus className="h-4 w-4" />
               Nouvel utilisateur
