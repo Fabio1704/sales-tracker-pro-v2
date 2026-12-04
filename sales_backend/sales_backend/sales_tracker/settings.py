@@ -220,6 +220,7 @@ if os.getenv('EMAIL_HOST_USER') and os.getenv('EMAIL_HOST_PASSWORD'):
     EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
     EMAIL_PORT = int(os.getenv('EMAIL_PORT', '587'))
     EMAIL_USE_TLS = True
+    EMAIL_TIMEOUT = int(os.getenv('EMAIL_TIMEOUT', '10'))
     EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
     EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
     DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER)
@@ -229,7 +230,7 @@ else:
     DEFAULT_FROM_EMAIL = 'noreply@sales-tracker-pro.com'
 
 # URL du frontend pour les liens d'invitation
-FRONTEND_URL = os.getenv('FRONTEND_URL', 'https://sales-tracker-pro-v3.vercel.app')
+FRONTEND_URL = os.getenv('FRONTEND_URL', 'https://sales-tracker-pro-v2.vercel.app')
 
 # Configuration Celery pour envoi asynchrone d'emails
 CELERY_BROKER_URL = os.getenv('REDIS_URL', 'redis://localhost:6379/0')

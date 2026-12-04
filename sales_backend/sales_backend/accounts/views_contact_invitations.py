@@ -9,6 +9,7 @@ from django.conf import settings
 from django.urls import reverse
 import secrets
 import logging
+import threading
 from datetime import timedelta
 
 from .models import ClientInvitation
@@ -111,20 +112,26 @@ def create_contact_invitation(request):
         )
         
         # Générer l'URL d'invitation
-        invitation_url = f"{settings.FRONTEND_URL or 'http://localhost:3000'}/signup/{invitation_token}"
+        invitation_url = f"{settings.FRONTEND_URL or 'https://sales-tracker-pro-v2.vercel.app'}/signup/{invitation_token}"
         
-        # Envoyer l'invitation
+        # Envoyer l'invitation en arrière-plan pour éviter tout timeout Gunicorn / 502
         if invitation_type == 'email':
-            success = send_invitation_email(invitation, invitation_url)
+            threading.Thread(
+                target=send_invitation_email,
+                args=(invitation, invitation_url),
+                daemon=True,
+            ).start()
+            success = True
         else:  # sms
             success = send_invitation_sms(invitation, invitation_url)
         
         # Toujours considérer comme succès - l'invitation est créée même si l'email ne peut pas être envoyé
-        logger.info(f"Invitation {invitation_type} créée pour {contact_email or contact_phone}, envoi: {'réussi' if success else 'échoué (mode console)'}")
+        logger.info(f"Invitation {invitation_type} créée pour {contact_email or contact_phone}")
         return Response({
             'success': True,
-            'message': f'Invitation créée avec succès - {"Email envoyé" if success else "Email en mode console (voir logs)"}',
+            'message': 'Invitation créée avec succès',
             'invitation_id': invitation.id,
+            'invitation_token': invitation.invitation_token,
             'expires_at': invitation.expires_at,
             'email_sent': success
         }, status=status.HTTP_201_CREATED)

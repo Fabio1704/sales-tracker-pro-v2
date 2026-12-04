@@ -35,10 +35,18 @@ export default function ContactPage() {
     setIsSubmitting(true)
 
     try {
-      const response = await fetch("/api/contact", {
+      const apiBase =
+        process.env.NEXT_PUBLIC_BACKEND_URL ||
+        process.env.NEXT_PUBLIC_API_URL ||
+        "https://sales-tracker-pro-v2.onrender.com/api"
+
+      const response = await fetch(`${apiBase}/accounts/contact-messages/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          created_at: new Date().toISOString(),
+        }),
       })
 
       if (!response.ok) {

@@ -104,7 +104,7 @@ export default function InvitationModal({ message, onClose }: InvitationModalPro
           const retryData = await retryResponse.json()
           
           if (retryResponse.ok && retryData.success) {
-            setInvitationUrl(`${process.env.NEXT_PUBLIC_FRONTEND_URL || 'http://localhost:3000'}/signup/${retryData.invitation_token || 'token'}`)
+            setInvitationUrl(`/signup/${retryData.invitation_token || 'token'}`)
             setInvitationId(retryData.invitation_id)
             setIsCreated(true)
             setIsSent(true) // Marquer comme envoyée car l'API l'a déjà fait
@@ -120,7 +120,7 @@ export default function InvitationModal({ message, onClose }: InvitationModalPro
         }
       } else if (response.ok && data.success) {
         // L'invitation est créée ET envoyée par l'API create-contact-invitation
-        setInvitationUrl(`${process.env.NEXT_PUBLIC_FRONTEND_URL || 'http://localhost:3000'}/signup/${data.invitation_token || 'token'}`)
+        setInvitationUrl(`/signup/${data.invitation_token || 'token'}`)
         setInvitationId(data.invitation_id)
         setIsCreated(true)
         setIsSent(true) // Marquer comme envoyée car l'API l'a déjà fait
