@@ -7,9 +7,11 @@ from django.contrib.auth.models import User
 from django.core.mail import send_mail
 from django.conf import settings
 from django.urls import reverse
+import os
 import secrets
 import logging
 import threading
+import requests
 from datetime import timedelta
 
 from .models import ClientInvitation
@@ -193,7 +195,7 @@ def send_invitation_email(invitation, invitation_url):
         <p style="color: #6c757d; font-size: 14px; text-align: center;">
             Cordialement,<br>
             <strong>L'équipe Sales Tracker Pro</strong><br>
-            <a href="https://sales-tracker-pro-v3.vercel.app">sales-tracker-pro-v3.vercel.app</a>
+            <a href="https://sales-tracker-pro-v2.vercel.app">sales-tracker-pro-v2.vercel.app</a>
         </p>
         
         <p style="color: #adb5bd; font-size: 12px; text-align: center; margin-top: 20px;">
@@ -218,9 +220,33 @@ Cette invitation expire le {invitation.expires_at.strftime('%d/%m/%Y à %H:%M')}
 
 Cordialement,
 L'équipe Sales Tracker Pro
-https://sales-tracker-pro-v3.vercel.app
+https://sales-tracker-pro-v2.vercel.app
         """.strip()
         
+        resend_api_key = os.getenv('RESEND_API_KEY')
+        if resend_api_key:
+            from_email = os.getenv('RESEND_FROM_EMAIL', 'Sales Tracker Pro <onboarding@resend.dev>')
+            res = requests.post(
+                'https://api.resend.com/emails',
+                headers={
+                    'Authorization': f'Bearer {resend_api_key}',
+                    'Content-Type': 'application/json',
+                },
+                json={
+                    'from': from_email,
+                    'to': [invitation.contact_email],
+                    'subject': subject,
+                    'html': html_message,
+                    'text': text_message,
+                },
+                timeout=10,
+            )
+            if res.status_code in (200, 201):
+                logger.info(f"Email Resend envoyé à {invitation.contact_email}: {res.text}")
+                return True
+            logger.error(f"Erreur Resend ({res.status_code}): {res.text}")
+            return False
+
         from django.core.mail import EmailMultiAlternatives
         
         # Créer l'email avec version HTML et texte
